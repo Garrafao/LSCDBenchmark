@@ -9,11 +9,11 @@
 | dwug_de_300     | XLD-APD                                                               |  **0.96**  | [Link](https://arxiv.org/pdf/2404.00176) |
 | dwug_de_res_100 | XLD-TH-APD, XLM-TH-APD, XLD-APD, XLM-APD, MCL-APD, MCLen-APD, XLM-COS |  **0.95**  | [Link](https://arxiv.org/pdf/2404.00176) |
 | dwug_en_300     | XLD-TH-APD                                                            |  **0.92**  | [Link](https://arxiv.org/pdf/2404.00176) |
-| dwug_en_res_100 | XLD-TH-APD, XLM-TH-APD, XLD-APD, XLM-APD, MCL-APD, MCLen-APD, XLM-COS, XLD-DIA, XLM-DIA, MCL-DIA, MCLen-DIA                                                               |  **1.00**  | [Link](https://arxiv.org/pdf/2404.00176) |
+| dwug_en_res_100 | XLD-TH-APD, XLM-TH-APD, XLD-APD, XLM-APD, MCL-APD, MCLen-APD, XLM-COS                                                            |  **1.00**  | [Link](https://arxiv.org/pdf/2404.00176) |
 | dwug_es_402     | XLD-APD                                                               |  **0.65**  | [Link](https://arxiv.org/pdf/2404.00176) |
 | dwug_it_300     | MCLen-DIA                                                             |  **0.69**  | [Link](https://arxiv.org/pdf/2404.00176) |
 | dwug_sv_300     | XLM-TH-APD                                                            |  **1.00**  | [Link](https://arxiv.org/pdf/2404.00176) |
-| dwug_sv_res_100 | XLD-TH-APD, XLM-TH-APD, XLD-APD, XLM-APD, MCL-APD, MCLen-APD, XLM-COS, XLD-DIA, XLM-DIA, MCL-DIA, MCLen-DIA                                                          |  **1.00**  | [Link](https://arxiv.org/pdf/2404.00176) |
+| dwug_sv_res_100 | XLD-TH-APD, XLM-TH-APD, XLD-APD, XLM-APD, MCL-APD, MCLen-APD, XLD-COS, XLM-COS, XLD-DIA, XLM-DIA, MCL-DIA, MCLen-DIA                                                         |  **1.00**  | [Link](https://arxiv.org/pdf/2404.00176) |
 | nor_dia_1       | MCL-APD, MCLen-APD                                                    |  **0.95**  | [Link](https://arxiv.org/pdf/2404.00176) |
 | nor_dia_2       | XLM-DIA                                                               |  **0.71**  | [Link](https://arxiv.org/pdf/2404.00176) |
 
@@ -30,9 +30,9 @@
 | discowug_200     | MCL-APD                                                                                                     |  **0.81**  | [Link](https://arxiv.org/pdf/2404.00176) |
 | durel_300        | XLM-APD                                                                                                     |  **1.00**  | [Link](https://arxiv.org/pdf/2404.00176) |
 | dwug_de_res_100  | XLD-TH-APD, XLM-TH-APD, XLD-APD, XLM-APD, MCL-APD, MCLen-APD, XLM-COS                                       |  **0.80**  | [Link](https://arxiv.org/pdf/2404.00176) |
-| dwug_en_res_100  | XLD-TH-APD, XLM-TH-APD, XLD-APD, XLM-APD, MCL-APD, MCLen-APD, XLM-COS, XLD-DIA, XLM-DIA, MCL-DIA, MCLen-DIA |  **1.00**  | [Link](https://arxiv.org/pdf/2404.00176) |
+| dwug_en_res_100  | XLD-TH-APD, XLM-TH-APD, XLD-APD, XLM-APD, MCL-APD, MCLen-APD, XLD-COS, XLM-COS |  **1.00**  | [Link](https://arxiv.org/pdf/2404.00176) |
 | dwug_es_402      | XLD-APD                                                                                                     |  **0.81**  | [Link](https://arxiv.org/pdf/2404.00176) |
-| dwug_sv_res_100  | XLD-TH-APD, XLM-TH-APD, XLD-APD, XLM-APD, MCL-APD, MCLen-APD, XLM-COS, XLD-DIA, XLM-DIA, MCL-DIA, MCLen-DIA |  **1.00**  | [Link](https://arxiv.org/pdf/2404.00176) |
+| dwug_sv_res_100  | XLD-TH-APD, XLM-TH-APD, XLD-APD, XLM-APD, MCL-APD, MCLen-APD, XLD-COS XLM-COS, XLD-DIA, XLM-DIA, MCL-DIA, MCLen-DIA |  **1.00**  | [Link](https://arxiv.org/pdf/2404.00176) |
 | nor_dia_1        | XLD-TH-APD, XLD-APD                                                                                         |  **0.80**  | [Link](https://arxiv.org/pdf/2404.00176) |
 | nor_dia_2        | MCL-APD                                                                                                     |  **0.81**  | [Link](https://arxiv.org/pdf/2404.00176) |
 | rusemshift_1_200 | XLD-TH-APD, XLM-TH-APD, XLM-APD                                                                             |  **0.91**  | [Link](https://arxiv.org/pdf/2404.00176) |
@@ -40,7 +40,7 @@
 | rushifteval1_200 | XLD-TH-APD                                                                                                  |  **0.84**  | [Link](https://arxiv.org/pdf/2404.00176) |
 | rushifteval2_200 | XLD-TH-APD                                                                                                  |  **0.78**  | [Link](https://arxiv.org/pdf/2404.00176) |
 | rushifteval3_200 | XLD-TH-APD, XLD-APD                                                                                         |  **0.92**  | [Link](https://arxiv.org/pdf/2404.00176) |
-| surel_300        | XLD-TH-APD, XLM-TH-APD, XLD-APD, XLM-APD, MCL-APD, MCLen-APD, XLM-COS, XLD-DIA, XLM-DIA, MCL-DIA, MCLen-DIA |  **1.00**  | [Link](https://arxiv.org/pdf/2404.00176) |
+| surel_300        | XLD-TH-APD, XLM-TH-APD, XLD-APD, XLM-APD, MCL-APD, MCLen-APD, XLD-COS, XLM-COS, XLD-DIA, XLM-DIA, MCL-DIA, MCLen-DIA |  **1.00**  | [Link](https://arxiv.org/pdf/2404.00176) |
 
 
 ---
