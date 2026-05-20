@@ -82,6 +82,10 @@ python main.py \
   task.model.wic.ckpt=bert-base-german-cased \
   ~evaluation
 ```
+## Leaderboard
+
+Check the best-performing models on the LSCD benchmark here:  
+[Leaderboard](docs/leaderboard.md)
 
 ## References
 
