@@ -84,8 +84,7 @@ python main.py \
 ```
 ## Leaderboard
 
-Check the best-performing models on the LSCD benchmark here:  
-[Leaderboard](docs/leaderboard.md)
+Check the best-performing models on the LSCD benchmark here:[Leaderboard](docs/leaderboard.md)
 
 ## References
 

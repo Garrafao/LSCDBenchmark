@@ -1,9 +1,5 @@
 # Leaderboard
 
-Scores are reported as **Spearman ρ**. Best score per dataset is **bold**.
-
----
-
 ## Top-performing models on the comedy_test split for Change Graded
 
 | Dataset         | Best Model(s)                                                         | Spearman ρ | Paper                                    |
