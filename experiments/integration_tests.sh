@@ -60,3 +60,7 @@
 # python -m unittest tests.integration.test_lscd_models.TestLSCDModels.test_apd_change_graded_eng_attack_edge
 # python -m unittest tests.integration.test_lscd_models.TestLSCDModels.test_apd_change_graded_sv_aktiv_krita
 # python -m unittest tests.integration.test_lscd_models.TestLSCDModels.test_apd_change_graded_de_Abgesang_Frechheit
+
+# Persian integration tests
+#python -m unittest tests.integration.test_lscd_models.TestLSCDModels.test_xldurel_apd_change_graded_per_dev_test
+#python -m unittest tests.integration.test_lscd_models.TestLSCDModels.test_xldurel_apd_compare_per_dev_test

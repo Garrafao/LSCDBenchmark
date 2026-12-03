@@ -1,0 +1,48 @@
+_target_: src.dataset.Dataset
+cleaning: null
+defaults:
+  - _self_
+  - preprocessing: ???
+  - spelling_normalization: ???
+  - split: ???
+exclude_annotators: []
+groupings:
+  - "1"
+  - "2"
+wic_use_pairs:
+  group: ALL
+  sample: annotated
+path: persiawug_100
+standard_split:
+  dev:
+    - barchasb
+    - derakht
+    - khaband
+    - khaste
+    - moj
+    - pasdar
+    - porsid
+    - roshan
+    - Safhe
+    - shir
+  dev1: []
+  dev2: []
+  test: []
+  full:
+    - barchasb
+    - derakht
+    - khaband
+    - khaste
+    - moj
+    - pasdar
+    - porsid
+    - roshan
+    - Safhe
+    - shir
+  comedi_dev: []
+  comedi_test: []
+   
+
+test_on: null
+type: test
+url: https://zenodo.org/records/24562341/files/persiawug.zip
