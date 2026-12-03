@@ -917,8 +917,61 @@ class TestLSCDModels(unittest.TestCase):
         print(score)
         # Assert that prediction corresponds to gold
         assert pytest.approx(0.6930123197952737) == score
-        
 
+    def test_xldurel_apd_change_graded_per_dev_test(self) -> None:
+    
+            # Compose hydra config
+            config = compose(
+                config_name="config",
+                return_hydra_config=True,
+                overrides=overrides(
+                    {
+                        "task": "lscd_graded",
+                        "task.model.wic.ckpt": "sachinn1/xl-durel",
+                        "task/lscd_graded@task.model": "apd_compare_all",
+                        "task/wic@task.model.wic": "contextual_embedder",
+                        "task/wic/metric@task.model.wic.similarity_metric": "cosine",
+                        "dataset": "persiawug_100",
+                        "dataset/split": "dev",
+                        "dataset/spelling_normalization": "none",
+                        "dataset/preprocessing": "raw",
+                        "evaluation": "change_graded",
+                        "evaluation/plotter": "none",
+                    }
+                ),
+            )
+    
+            score1, predictions = run(*instantiate(config))
+            print(score1)  
+            assert pytest.approx(0.73011631177642) == score1   
+        
+    def test_xldurel_apd_compare_per_dev_test(self) -> None:
+        
+                # Compose hydra config
+                config = compose(
+                    config_name="config",
+                    return_hydra_config=True,
+                    overrides=overrides(
+                        {
+                            "task": "lscd_graded",
+                            "task.model.wic.ckpt": "sachinn1/xl-durel",
+                            "task/lscd_graded@task.model": "apd_compare_all",
+                            "task/wic@task.model.wic": "contextual_embedder",
+                            "task/wic/metric@task.model.wic.similarity_metric": "cosine",
+                            "dataset": "persiawug_100",
+                            "dataset/split": "dev",
+                            "dataset/spelling_normalization": "none",
+                            "dataset/preprocessing": "raw",
+                            "evaluation": "compare",
+                            "evaluation/plotter": "none",
+                        }
+                    ),
+                )
+        
+                score1, predictions = run(*instantiate(config))
+                print(score1)
+                assert pytest.approx(-0.8303030303030302) == score1    
+            
 if __name__ == "__main__":
 
     unittest.main()
