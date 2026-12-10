@@ -230,9 +230,7 @@ class Dataset(BaseModel):
     def stats_groupings_df(self) -> DataFrame:
         if self._stats_groupings is None:
             stats_groupings = "stats_groupings.csv"
-            path = self.absolute_path / "stats" / "semeval" / stats_groupings
-            if not path.exists():
-                path = self.absolute_path / "stats" / "opt" / stats_groupings
+            path = self.absolute_path / "stats" / "opt" / stats_groupings
             if not path.exists():
                 path = self.absolute_path / "stats" / stats_groupings
             self._stats_groupings = pd.read_csv(

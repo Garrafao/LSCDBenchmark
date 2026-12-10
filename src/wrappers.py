@@ -53,7 +53,7 @@ def cosine_similarity_cut_scaled(a: np.ndarray, b: np.ndarray, thresholds: np.nd
             base = labels[3]
         s = scaler.transform(np.array([s]).reshape(-1, 1)).flatten()[0]
         s += base
-    similarities_binned_scaled.append(s)
+        similarities_binned_scaled.append(s)
     return similarities_binned_scaled
     
 def euclidean_similarity(a: np.ndarray, b: np.ndarray) -> float:
