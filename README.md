@@ -14,6 +14,7 @@ To get started, make sure that you have **Python `3.10.0`**. After that, clone t
 ```sh
 conda create -n lscdb python=3.10 pytorch=2.7.0 hydra-core=1.2.0 pydantic=1.10.2 tqdm=4.64.1 pandas=1.5.0 GitPython=3.1.31 gdown=5.2.0 pandera=0.12.0 matplotlib=3.6.0 transformers=4.54.1 sentencepiece=0.1.97 sentence-transformers=5.0.0 more-itertools=8.14.0 pytest=7.3.1 -c pytorch -c conda-forge -y 
 conda activate lscdb
+pip install correlation-clustering==2.0.0
 pip install chinese-whispers==0.8.0
 pip install git+https://github.com/nvanva/deepmistake@v3.0.0-alpha
 ```
@@ -88,5 +89,4 @@ Check the best-performing models on the LSCD benchmark [here](docs/leaderboard.m
 
 ## References
 
-<a id="1">[1]</a>
-Dominik Schlechtweg. 2023. [Human and Computational Measurement of Lexical Semantic Change](http://dx.doi.org/10.18419/opus-12833). PhD thesis. University of Stuttgart.
+<a id="1">[1]</a> Dominik Schlechtweg, Sachin Yadav, Jonas Kuhn, Nikolay Arefyev. [The LSCD Benchmark: a Testbed for Diachronic Word Meaning Tasks.](https://aclanthology.org/2026.starsem-conference.10/) 2026. Proceedings of *SEM 2026: The 15th Joint Conference on Lexical and Computational Semantics.

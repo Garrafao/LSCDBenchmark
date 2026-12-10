@@ -229,8 +229,124 @@ class TestLSCDModels(unittest.TestCase):
 
         score1, predictions = run(*instantiate(config))
         print(score1)
-        assert pytest.approx(-1.0) == score1        
+        assert pytest.approx(-1.0) == score1
+        
+    def test_xllxm_apd_cosine_cut_graded_ger_disco_comedi_test(self) -> None:
 
+        # Compose hydra config
+        config = compose(
+            config_name="config",
+            return_hydra_config=True,
+            overrides=overrides(
+                {
+                    "task": "lscd_graded",
+                    "task.model.wic.ckpt": "pierluigic/xl-lexeme",
+                    "task/lscd_graded@task.model": "apd_compare_all",
+                    "task/wic@task.model.wic": "contextual_embedder",
+                    "task/wic/metric@task.model.wic.similarity_metric": "cosine_cut",
+                    "task.model.wic.similarity_metric.thresholds": [0.33897473723297705,0.5652169831211743,0.6513646697218981], # German thresholds for XL-lexeme
+                    "task.model.wic.similarity_metric.labels": [1, 2, 3, 4], # Can be omitted as specified as default in config
+                    "dataset": "discowug_200",
+                    "dataset/split": "comedi_test",
+                    "dataset/spelling_normalization": "none",
+                    "dataset/preprocessing": "raw",
+                    "evaluation": "change_graded",
+                    "evaluation/plotter": "none",
+                }
+            ),
+        )
+
+        score1, predictions = run(*instantiate(config))
+        print(score1)
+        assert pytest.approx(0.7299486891545226) == score1     
+
+    def test_xllxm_apd_cosine_cut_graded_ger_dwugde_comedi_test(self) -> None:
+
+        # Compose hydra config
+        config = compose(
+            config_name="config",
+            return_hydra_config=True,
+            overrides=overrides(
+                {
+                    "task": "lscd_graded",
+                    "task.model.wic.ckpt": "pierluigic/xl-lexeme",
+                    "task/lscd_graded@task.model": "apd_compare_all",
+                    "task/wic@task.model.wic": "contextual_embedder",
+                    "task/wic/metric@task.model.wic.similarity_metric": "cosine_cut",
+                    "task.model.wic.similarity_metric.thresholds": [0.33897473723297705,0.5652169831211743,0.6513646697218981], # German thresholds for XL-lexeme
+                    "task.model.wic.similarity_metric.labels": [1, 2, 3, 4], # Can be omitted as specified as default in config
+                    "dataset": "dwug_de_300",
+                    "dataset/split": "comedi_test",
+                    "dataset/spelling_normalization": "none",
+                    "dataset/preprocessing": "raw",
+                    "evaluation": "change_graded",
+                    "evaluation/plotter": "none",
+                }
+            ),
+        )
+
+        score1, predictions = run(*instantiate(config))
+        print(score1)
+        assert pytest.approx(0.9248315565837566) == score1  
+
+    def test_xllxm_apd_cosine_cut_graded_ger_dwugderes_comedi_test(self) -> None:
+
+        # Compose hydra config
+        config = compose(
+            config_name="config",
+            return_hydra_config=True,
+            overrides=overrides(
+                {
+                    "task": "lscd_graded",
+                    "task.model.wic.ckpt": "pierluigic/xl-lexeme",
+                    "task/lscd_graded@task.model": "apd_compare_all",
+                    "task/wic@task.model.wic": "contextual_embedder",
+                    "task/wic/metric@task.model.wic.similarity_metric": "cosine_cut",
+                    "task.model.wic.similarity_metric.thresholds": [0.33897473723297705,0.5652169831211743,0.6513646697218981], # German thresholds for XL-lexeme
+                    "task.model.wic.similarity_metric.labels": [1, 2, 3, 4], # Can be omitted as specified as default in config
+                    "dataset": "dwug_de_resampled_100",
+                    "dataset/split": "comedi_test",
+                    "dataset/spelling_normalization": "none",
+                    "dataset/preprocessing": "raw",
+                    "evaluation": "change_graded",
+                    "evaluation/plotter": "none",
+                }
+            ),
+        )
+
+        score1, predictions = run(*instantiate(config))
+        print(score1)
+        assert pytest.approx(0.9486832980505139) == score1  
+
+    def test_xllxm_apd_cosine_cut_graded_sv_dwugsv_comedi_test(self) -> None:
+
+        # Compose hydra config
+        config = compose(
+            config_name="config",
+            return_hydra_config=True,
+            overrides=overrides(
+                {
+                    "task": "lscd_graded",
+                    "task.model.wic.ckpt": "pierluigic/xl-lexeme",
+                    "task/lscd_graded@task.model": "apd_compare_all",
+                    "task/wic@task.model.wic": "contextual_embedder",
+                    "task/wic/metric@task.model.wic.similarity_metric": "cosine_cut",
+                    "task.model.wic.similarity_metric.thresholds": [0.41889023140624687,0.6459711060295867,0.6719858070582518], # Swedish thresholds for XL-lexeme
+                    "task.model.wic.similarity_metric.labels": [1, 2, 3, 4], # Can be omitted as specified as default in config
+                    "dataset": "dwug_sv_300",
+                    "dataset/split": "comedi_test",
+                    "dataset/spelling_normalization": "none",
+                    "dataset/preprocessing": "raw",
+                    "evaluation": "change_graded",
+                    "evaluation/plotter": "none",
+                }
+            ),
+        )
+
+        score1, predictions = run(*instantiate(config))
+        print(score1)
+        assert pytest.approx(0.9958246164193105) == score1  
+        
     def test_xldurel_apd_compare_ger_comedi_test(self) -> None:
 
         # Compose hydra config
@@ -286,6 +402,122 @@ class TestLSCDModels(unittest.TestCase):
         score1, predictions = run(*instantiate(config))
         print(score1)
         assert pytest.approx(-0.7714285714285715) == score1     
+
+    def test_xldurel_apd_cosine_cut_graded_ger_disco_comedi_test(self) -> None:
+
+        # Compose hydra config
+        config = compose(
+            config_name="config",
+            return_hydra_config=True,
+            overrides=overrides(
+                {
+                    "task": "lscd_graded",
+                    "task.model.wic.ckpt": "sachinn1/xl-durel",
+                    "task/lscd_graded@task.model": "apd_compare_all",
+                    "task/wic@task.model.wic": "contextual_embedder",
+                    "task/wic/metric@task.model.wic.similarity_metric": "cosine_cut",
+                    "task.model.wic.similarity_metric.thresholds": [0.32997490400345, 0.46455512615346295, 0.5999736878501423], # German thresholds
+                    "task.model.wic.similarity_metric.labels": [1, 2, 3, 4], # Can be omitted as specified as default in config
+                    "dataset": "discowug_200",
+                    "dataset/split": "comedi_test",
+                    "dataset/spelling_normalization": "none",
+                    "dataset/preprocessing": "raw",
+                    "evaluation": "change_graded",
+                    "evaluation/plotter": "none",
+                }
+            ),
+        )
+
+        score1, predictions = run(*instantiate(config))
+        print(score1)
+        assert pytest.approx(0.7496318114874815) == score1     
+
+    def test_xldurel_apd_cosine_cut_graded_ger_dwugde_comedi_test(self) -> None:
+
+        # Compose hydra config
+        config = compose(
+            config_name="config",
+            return_hydra_config=True,
+            overrides=overrides(
+                {
+                    "task": "lscd_graded",
+                    "task.model.wic.ckpt": "sachinn1/xl-durel",
+                    "task/lscd_graded@task.model": "apd_compare_all",
+                    "task/wic@task.model.wic": "contextual_embedder",
+                    "task/wic/metric@task.model.wic.similarity_metric": "cosine_cut",
+                    "task.model.wic.similarity_metric.thresholds": [0.32997490400345, 0.46455512615346295, 0.5999736878501423], # German thresholds
+                    "task.model.wic.similarity_metric.labels": [1, 2, 3, 4], # Can be omitted as specified as default in config
+                    "dataset": "dwug_de_300",
+                    "dataset/split": "comedi_test",
+                    "dataset/spelling_normalization": "none",
+                    "dataset/preprocessing": "raw",
+                    "evaluation": "change_graded",
+                    "evaluation/plotter": "none",
+                }
+            ),
+        )
+
+        score1, predictions = run(*instantiate(config))
+        print(score1)
+        assert pytest.approx(0.952166479438449) == score1  
+
+    def test_xldurel_apd_cosine_cut_graded_ger_dwugderes_comedi_test(self) -> None:
+
+        # Compose hydra config
+        config = compose(
+            config_name="config",
+            return_hydra_config=True,
+            overrides=overrides(
+                {
+                    "task": "lscd_graded",
+                    "task.model.wic.ckpt": "sachinn1/xl-durel",
+                    "task/lscd_graded@task.model": "apd_compare_all",
+                    "task/wic@task.model.wic": "contextual_embedder",
+                    "task/wic/metric@task.model.wic.similarity_metric": "cosine_cut",
+                    "task.model.wic.similarity_metric.thresholds": [0.32997490400345, 0.46455512615346295, 0.5999736878501423], # German thresholds
+                    "task.model.wic.similarity_metric.labels": [1, 2, 3, 4], # Can be omitted as specified as default in config
+                    "dataset": "dwug_de_resampled_100",
+                    "dataset/split": "comedi_test",
+                    "dataset/spelling_normalization": "none",
+                    "dataset/preprocessing": "raw",
+                    "evaluation": "change_graded",
+                    "evaluation/plotter": "none",
+                }
+            ),
+        )
+
+        score1, predictions = run(*instantiate(config))
+        print(score1)
+        assert pytest.approx(0.9486832980505139) == score1  
+
+    def test_xldurel_apd_cosine_cut_graded_sv_dwugsv_comedi_test(self) -> None:
+
+        # Compose hydra config
+        config = compose(
+            config_name="config",
+            return_hydra_config=True,
+            overrides=overrides(
+                {
+                    "task": "lscd_graded",
+                    "task.model.wic.ckpt": "sachinn1/xl-durel",
+                    "task/lscd_graded@task.model": "apd_compare_all",
+                    "task/wic@task.model.wic": "contextual_embedder",
+                    "task/wic/metric@task.model.wic.similarity_metric": "cosine_cut",
+                    "task.model.wic.similarity_metric.thresholds": [0.2898122908695373,0.45185373610991797,0.5643789604094149], # Swedish thresholds
+                    "task.model.wic.similarity_metric.labels": [1, 2, 3, 4], # Can be omitted as specified as default in config
+                    "dataset": "dwug_sv_300",
+                    "dataset/split": "comedi_test",
+                    "dataset/spelling_normalization": "none",
+                    "dataset/preprocessing": "raw",
+                    "evaluation": "change_graded",
+                    "evaluation/plotter": "none",
+                }
+            ),
+        )
+
+        score1, predictions = run(*instantiate(config))
+        print(score1)
+        assert pytest.approx(0.9456149718939671) == score1  
         
     def test_xldurel_jsddot_downsampled_cosine_cut_change_graded_eng_comedi_test(self) -> None:
 
@@ -971,7 +1203,8 @@ class TestLSCDModels(unittest.TestCase):
                 score1, predictions = run(*instantiate(config))
                 print(score1)
                 assert pytest.approx(-0.8303030303030302) == score1    
-            
+         
+
 if __name__ == "__main__":
 
     unittest.main()
