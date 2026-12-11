@@ -83,6 +83,29 @@ python main.py \
   task.model.wic.ckpt=bert-base-german-cased \
   ~evaluation
 ```
+
+## Running with Local Datasets (Offline / No Download URL)
+
+The pipeline supports running experiments on locally stored WUG datasets without requiring a remote download URL.
+
+1. **Place the dataset directory inside `wug/`:**
+
+   Extract or copy the dataset into the default data root at the repository root:
+
+   ```text
+   wug/
+   └── <dataset_folder>/
+   ```
+
+2. **Create a dataset configuration:**
+
+   Create `conf/dataset/<dataset_name>.yaml`, using an existing dataset configuration as a template. Set the following parameters:
+
+   ```yaml
+   url: null
+   path: <dataset_folder>
+   ```
+
 ## Leaderboard
 
 Check the best-performing models on the LSCD benchmark [here](docs/leaderboard.md).
