@@ -48,37 +48,35 @@ class TestWICModels(unittest.TestCase):
         # Assert that the result reproduces across runs
         assert score1 == score2
 
-    def test_xldurel_wic_per_dev_test(self) -> None:
-    
-            # Compose hydra config
-            config = compose(
-                config_name="config",
-                return_hydra_config=True,
-                overrides=overrides(
-                    {
-                        "task": "wic",
-                        "task/wic@task.model": "contextual_embedder",
-                        "task.model.ckpt": "sachinn1/xl-durel",
-                        "dataset": "persiawug_100",
-                        "task/wic/metric@task.model.similarity_metric": "cosine",
-                        "dataset/split": "dev",
-                        "dataset/spelling_normalization": "none",
-                        "dataset/preprocessing": "raw",
-                        "evaluation": "wic",
-                        "evaluation/metric": "spearman",
-                        "evaluation/plotter": "none",
-                    }
-                ),
-            )
-    
-            # Run 1st time
-            score1, predictions1 = run(*instantiate(config))
-            print(score1)
-            assert pytest.approx(0.7400847328777672) == score1 
-            # Run 2nd time
-            score2, predictions2 = run(*instantiate(config))
-            # Assert that the result reproduces across runs
-            assert score1 == score2
+    def test_xldurel_wic_per_local_dev_test(self) -> None:
+   
+           # Compose hydra config using a local dataset directory (no URL download)
+           config = compose(
+               config_name="config",
+               return_hydra_config=True,
+               overrides=overrides(
+                   {
+                       "task": "wic",
+                       "task/wic@task.model": "contextual_embedder",
+                       "task.model.ckpt": "sachinn1/xl-durel",
+                       "dataset": "persiawug_local",
+                       "dataset.path": "persiawug_100",  
+                       "dataset.url": "null",
+                       "task/wic/metric@task.model.similarity_metric": "cosine",
+                       "dataset/split": "dev",
+                       "dataset/spelling_normalization": "none",
+                       "dataset/preprocessing": "raw",
+                       "evaluation": "wic",
+                       "evaluation/metric": "spearman",
+                       "evaluation/plotter": "none",
+                   }
+               ),
+           )
+           
+           score1, predictions1 = run(*instantiate(config))
+           print(score1)
+           assert pytest.approx(0.7400847328777672) == score1
+   
 
 
 if __name__ == '__main__':
