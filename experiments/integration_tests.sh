@@ -72,3 +72,6 @@ python -m unittest tests.integration.test_lscd_models.TestLSCDModels.test_xldure
 # Persian integration tests
 #python -m unittest tests.integration.test_lscd_models.TestLSCDModels.test_xldurel_apd_change_graded_per_dev_test
 #python -m unittest tests.integration.test_lscd_models.TestLSCDModels.test_xldurel_apd_compare_per_dev_test
+
+# Persian integration test with local data 
+#python -m unittest tests.integration.test_wic_models.TestWICModels.test_xldurel_wic_per_local_dev_test
