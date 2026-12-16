@@ -5,6 +5,7 @@
 #python -m unittest tests.integration.test_lscd_models.TestLSCDModels.test_apd_cosine_cut_change_graded_eng_simple_arm
 #python -m unittest tests.integration.test_lscd_models.TestLSCDModels.test_apd_sampled_change_graded_eng_simple_arm
 #python -m unittest tests.integration.test_lscd_models.TestLSCDModels.test_apd_change_graded_eng_simple_plane_afternoon
+python -m unittest tests.integration.test_lscd_models.TestLSCDModels.test_corr_jsd_change_graded_eng_simple_plane_afternoon
 #python -m unittest tests.integration.test_lscd_models.TestLSCDModels.test_apd_downsampled_change_graded_eng_simple_plane_afternoon
 #python -m unittest tests.integration.test_lscd_models.TestLSCDModels.test_jsddot_downsampled_change_graded_eng_simple_plane_afternoon
 #python -m unittest tests.integration.test_lscd_models.TestLSCDModels.test_jsddot_downsampled_change_graded_eng_simple_arm
@@ -27,7 +28,7 @@
 #python -m unittest tests.integration.test_lscd_models.TestLSCDModels.test_xldurel_apd_cosine_cut_compare_ger_comedi_test
 #python -m unittest tests.integration.test_lscd_models.TestLSCDModels.test_xldurel_apd_cosine_cut_compare_rus_comedi_test
 #python -m unittest tests.integration.test_lscd_models.TestLSCDModels.test_xldurel_apd_cosine_cut_compare_rus2_comedi_test
-python -m unittest tests.integration.test_lscd_models.TestLSCDModels.test_xldurel_apd_cosine_cut_change_graded_eng_comedi_test
+#python -m unittest tests.integration.test_lscd_models.TestLSCDModels.test_xldurel_apd_cosine_cut_change_graded_eng_comedi_test
 #python -m unittest tests.integration.test_lscd_models.TestLSCDModels.test_xldurel_jsddot_downsampled_cosine_cut_change_graded_eng_comedi_test
 #python -m unittest tests.integration.test_lscd_models.TestLSCDModels.test_xldurel_apd_cosine_cut_scaled_compare_rus_comedi_test
 #python tests/integration/test_lscd_models.py
@@ -72,6 +73,3 @@ python -m unittest tests.integration.test_lscd_models.TestLSCDModels.test_xldure
 # Persian integration tests
 #python -m unittest tests.integration.test_lscd_models.TestLSCDModels.test_xldurel_apd_change_graded_per_dev_test
 #python -m unittest tests.integration.test_lscd_models.TestLSCDModels.test_xldurel_apd_compare_per_dev_test
-
-# Persian integration test with local data 
-#python -m unittest tests.integration.test_wic_models.TestWICModels.test_xldurel_wic_per_local_dev_test
