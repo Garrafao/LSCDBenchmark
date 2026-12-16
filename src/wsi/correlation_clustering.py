@@ -4,7 +4,7 @@ from itertools import combinations
 import networkx as nx
 
 from src.utils import utils
-from src._correlation import cluster_correlation_search
+from correlation_clustering.correlation import cluster_correlation_search
 from src.lemma import Lemma
 from src.use import UseID, Use
 from src.wsi.model import WSIModel
@@ -31,13 +31,10 @@ class ClusterCorrelation(WSIModel):
                 "NaN weights are not supported by the correlation clustering method."
             )
 
-        clusters, _ = cluster_correlation_search(
+            clusters, cluster_stats = cluster_correlation_search(
             graph=graph,
-            max_senses=self.max_senses,
-            max_attempts=self.max_attempts,
-            max_iters=self.max_iters,
-            initial=self.initial,
-            split_flag=self.split_flag,
+            s=self.max_senses,
+            max_iter=self.max_iters,
         )
 
         return [i for i, cluster in enumerate(clusters)]

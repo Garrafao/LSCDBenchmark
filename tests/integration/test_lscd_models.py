@@ -148,7 +148,8 @@ class TestLSCDModels(unittest.TestCase):
                 {
                     "task": "lscd_graded",
                     "task.model.wic.ckpt": "bert-base-cased",
-                    "task/lscd_graded@task.model": "corr_jsd_all",
+                    "task/lscd_graded@task.model": "cluster_jsd",
+                    "task/lscd_graded/wsi@task.model.wsi": "correlation_clustering",
                     "task/wic@task.model.wic": "contextual_embedder",
                     "task/wic/metric@task.model.wic.similarity_metric": "cosine",
                     "dataset": "testwug_en_111",
