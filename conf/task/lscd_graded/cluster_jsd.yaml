@@ -1,5 +1,0 @@
-defaults:
-  - _self_
-  - wsi: ???
-
-_target_: src.lscd.ClusterJSD

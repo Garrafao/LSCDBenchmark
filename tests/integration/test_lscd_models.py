@@ -147,11 +147,15 @@ class TestLSCDModels(unittest.TestCase):
             overrides=overrides(
                 {
                     "task": "lscd_graded",
-                    "task.model.wic.ckpt": "bert-base-cased",
-                    "task/lscd_graded@task.model": "cluster_jsd",
-                    "task/lscd_graded/wsi@task.model.wsi": "correlation_clustering",
-                    "task/wic@task.model.wic": "contextual_embedder",
-                    "task/wic/metric@task.model.wic.similarity_metric": "cosine",
+                    "task/lscd_graded@task.model": "cluster_jsd_all_all",
+                    "task/wsi@task.model.wsi": "cluster_correlation",
+                    "task.model.wsi.max_senses": 2,
+                    "task.model.wsi.max_iter": 1000,
+                    "task.model.wsi.reps": 2,
+                    "task.model.wsi.threshold": 0.84,
+                    "task/wic@task.model.wsi.wic": "contextual_embedder",
+                    "task.model.wsi.wic.ckpt": "bert-base-cased",
+                    "task/wic/metric@task.model.wsi.wic.similarity_metric": "cosine",
                     "dataset": "testwug_en_111",
                     "dataset/split": "full",
                     "dataset/spelling_normalization": "none",
@@ -166,6 +170,7 @@ class TestLSCDModels(unittest.TestCase):
 
         # Run
         score, predictions = run(*instantiate(config))
+        print(score)
         # Assert that prediction corresponds to gold
         assert pytest.approx(1.0) == score
 

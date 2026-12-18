@@ -3,6 +3,6 @@ defaults:
 
 _target_: src.wsi.ClusterCorrelation
 max_senses: 10
-max_iters: 5000
-initial: []
-split_flag: true
+max_iter: 50
+reps: 5
+threshold: 0.5

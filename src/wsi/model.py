@@ -45,6 +45,7 @@ class WSIModel(BaseModel, ABC):
                     similarity_matrix[i, j] = pairs_to_similarities[(use_1, use_2)]
                 except KeyError:
                     similarity_matrix[i, j] = pairs_to_similarities[(use_2, use_1)]
+        #print(similarity_matrix).blah            
 
         return similarity_matrix
 
