@@ -149,7 +149,7 @@ class TestLSCDModels(unittest.TestCase):
                     "task": "lscd_graded",
                     "task/lscd_graded@task.model": "cluster_jsd_all_all",
                     "task/wsi@task.model.wsi": "cluster_correlation",
-                    "task.model.wsi.max_senses": 2,
+                    "task.model.wsi.max_senses": 3,
                     "task.model.wsi.max_iter": 1000,
                     "task.model.wsi.reps": 2,
                     "task.model.wsi.threshold": 0.84,
