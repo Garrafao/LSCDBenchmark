@@ -25,14 +25,14 @@ class GradedLSCDModel(BaseModel, ABC):
         ...
         
 
-class BinaryModel(BaseModel, ABC):
+class BinaryLSCDModel(BaseModel, ABC):
     class Config:
         json_encoders = {
             functools.partial: lambda f: f.func.__name__
         }
 
 
-class BinaryThresholdModel(BinaryModel):
+class BinaryThresholdModel(BinaryLSCDModel):
     class Config:
         json_encoders = {
             functools.partial: lambda f: f.func.__name__

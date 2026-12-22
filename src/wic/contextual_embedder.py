@@ -385,8 +385,8 @@ class ContextualEmbedder(WICModel):
         if embedding is None:
             if self.ckpt == "pierluigic/xl-lexeme" or self.ckpt == "sachinn1/xl-durel":
                 new_context = tokenize_truncate_decode(use.context, use.indices, self.tokenizer, max_seq_len=128)
-                use.context = new_context
-                encoding = self.tokenize(use)
+                marked_use = use.copy(update={"context": new_context})
+                encoding = self.tokenize(marked_use)
                 input_ids = encoding["input_ids"].to(self.device)
                 with torch.no_grad():
                     outputs = self.model(input_ids, torch.ones_like(input_ids))  # d_type: ignore

@@ -44,15 +44,18 @@ class Evaluation(BaseModel, ABC):
 
         results = self.combine_inputs(labels=labels, predictions=predictions)
 
-        y_true = results.label.tolist()
-        y_pred = results.prediction.tolist()
-        #print(y_true)
+        y_true = np.array(results.label.tolist())
+        y_pred = np.array(results.prediction.tolist())
+        #print(results)
         
         #assert not np.isnan(y_true).any() # there can be nan e.g. for 0-judgments in WiC evaluation
         assert not np.isnan(y_pred).any()
-        
+                
         results.to_csv("predictions.csv", sep="\t")
 
+        mask = ~np.isnan(y_true) # mask and remove nan in the ground truth, needed for WSI evaluation for noise cluster
+        y_true, y_pred = y_true[mask], y_pred[mask]
+        
         result = {"score": self.metric(y_true, y_pred), "metric": self.metric.func.__name__}
 
         with open(file="result.json", mode="w", encoding="utf8") as f:

@@ -1,0 +1,10 @@
+defaults:
+  - _self_
+  - /task/wsi@wsi: ???
+
+_target_: src.lscd.ClusterBinary
+k: 0
+n: 1
+use_pairs:
+  group: ALL
+  sample: all

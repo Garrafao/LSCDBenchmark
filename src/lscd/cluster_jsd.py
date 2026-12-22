@@ -17,6 +17,7 @@ class ClusterJSD(GradedLSCDModel):
     use_pair_options: UsePairOptions = Field(alias="use_pairs")
 
     def predict(self, lemma: Lemma) -> float:
+        logger.info(f"[ClusterJSD] lemma: {lemma.name}")
         logger.info(f"[ClusterJSD] Starting prediction for lemma: ")
         uses = lemma.get_uses()
         use_pairs = lemma.use_pairs(

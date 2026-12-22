@@ -1,8 +1,7 @@
 defaults:
   - plotter: histogram
-  - metric: adjust_rand_index
+  - metric: adjusted_rand_index
 
 _target_: src.evaluation.Evaluation
 task: wsi
-metric:
 write: true

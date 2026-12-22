@@ -6,3 +6,6 @@ max_senses: 10
 max_iter: 50
 reps: 5
 threshold: 0.5
+use_pairs:
+  group: ALL
+  sample: all

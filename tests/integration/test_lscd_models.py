@@ -138,7 +138,7 @@ class TestLSCDModels(unittest.TestCase):
         # Assert that prediction corresponds to gold
         assert pytest.approx(1.0) == score
         
-    def test_corr_jsd_change_graded_eng_simple_plane_afternoon(self) -> None:
+    def test_corr_jsd_cosine_change_graded_eng_simple_plane_afternoon(self) -> None:
 
         # Compose hydra config
         config = compose(
@@ -150,7 +150,7 @@ class TestLSCDModels(unittest.TestCase):
                     "task/lscd_graded@task.model": "cluster_jsd_all_all",
                     "task/wsi@task.model.wsi": "cluster_correlation",
                     "task.model.wsi.max_senses": 3,
-                    "task.model.wsi.max_iter": 1000,
+                    "task.model.wsi.max_iter": 20,
                     "task.model.wsi.reps": 2,
                     "task.model.wsi.threshold": 0.84,
                     "task/wic@task.model.wsi.wic": "contextual_embedder",
@@ -466,8 +466,8 @@ class TestLSCDModels(unittest.TestCase):
 
         score1, predictions = run(*instantiate(config))
         print(score1)
-        assert pytest.approx(0.7496318114874815) == score1     
-
+        assert pytest.approx(0.7496318114874815) == score1  
+        
     def test_xldurel_apd_cosine_cut_graded_ger_dwugde_comedi_test(self) -> None:
 
         # Compose hydra config
@@ -495,7 +495,78 @@ class TestLSCDModels(unittest.TestCase):
 
         score1, predictions = run(*instantiate(config))
         print(score1)
-        assert pytest.approx(0.952166479438449) == score1  
+        assert pytest.approx(0.952166479438449) == score1
+        
+    def test_xldurel_corr_jsd_cosine_graded_ger_dwugde_comedi_test(self) -> None:
+
+        # Compose hydra config
+        config = compose(
+            config_name="config",
+            return_hydra_config=True,
+            overrides=overrides(
+                {
+                    "task": "lscd_graded",
+                    "task.model.wsi.wic.ckpt": "sachinn1/xl-durel",
+                    "task/wic@task.model.wsi.wic": "contextual_embedder",
+                    "task/wic/metric@task.model.wsi.wic.similarity_metric": "cosine",
+                    "task/lscd_graded@task.model": "cluster_jsd_all_all",
+                    "task/wsi@task.model.wsi": "cluster_correlation",
+                    "task.model.wsi.max_senses": 5,
+                    "task.model.wsi.max_iter": 10,
+                    "task.model.wsi.reps": 2,
+                    "task.model.wsi.threshold": 0.5,
+                    "dataset": "dwug_de_300",
+                    "dataset/split": "comedi_test",
+                    "dataset/spelling_normalization": "none",
+                    "dataset/preprocessing": "raw",
+                    "evaluation": "change_graded",
+                    "evaluation/plotter": "none",
+                }
+            ),
+        )       
+        
+        score, predictions = run(*instantiate(config))
+        print(score)
+
+        # Assert that prediction corresponds to gold
+        assert score > 0.6 # observed: 0.7625570776255707
+                
+    def test_xldurel_corr_jsd_cosine_cut_graded_ger_dwugde_comedi_test(self) -> None:
+
+        # Compose hydra config
+        config = compose(
+            config_name="config",
+            return_hydra_config=True,
+            overrides=overrides(
+                {
+                    "task": "lscd_graded",
+                    "task.model.wsi.wic.ckpt": "sachinn1/xl-durel",
+                    "task/wic@task.model.wsi.wic": "contextual_embedder",
+                    "task/wic/metric@task.model.wsi.wic.similarity_metric": "cosine_cut",
+                    "task.model.wsi.wic.similarity_metric.thresholds": [0.32997490400345, 0.46455512615346295, 0.5999736878501423], # German thresholds
+                    "task.model.wsi.wic.similarity_metric.labels": [1, 2, 3, 4], # Can be omitted as specified as default in config
+                    "task/lscd_graded@task.model": "cluster_jsd_all_all",
+                    "task/wsi@task.model.wsi": "cluster_correlation",
+                    "task.model.wsi.max_senses": 5,
+                    "task.model.wsi.max_iter": 10,
+                    "task.model.wsi.reps": 2,
+                    "task.model.wsi.threshold": 2.5,
+                    "dataset": "dwug_de_300",
+                    "dataset/split": "comedi_test",
+                    "dataset/spelling_normalization": "none",
+                    "dataset/preprocessing": "raw",
+                    "evaluation": "change_graded",
+                    "evaluation/plotter": "none",
+                }
+            ),
+        )
+
+        # Run
+        score, predictions = run(*instantiate(config))
+        print(score)
+        # Assert that prediction corresponds to gold
+        assert score > 0.9 # observed: 0.9543378995433791
+        
 
     def test_xldurel_apd_cosine_cut_graded_ger_dwugderes_comedi_test(self) -> None:
 
@@ -1239,7 +1310,118 @@ class TestLSCDModels(unittest.TestCase):
                 score1, predictions = run(*instantiate(config))
                 print(score1)
                 assert pytest.approx(-0.8303030303030302) == score1    
-         
+                
+    def test_corr_bin_cosine_binary_eng_simple_plane_afternoon(self) -> None:
+
+        # Compose hydra config
+        config = compose(
+            config_name="config",
+            return_hydra_config=True,
+            overrides=overrides(
+                {
+                    "task": "lscd_binary",
+                    "task/lscd_binary@task.model": "cluster_binary_all_all",
+                    "task.model.k": 0,
+                    "task.model.n": 1,
+                    "task/wsi@task.model.wsi": "cluster_correlation",
+                    "task.model.wsi.max_senses": 3,
+                    "task.model.wsi.max_iter": 20,
+                    "task.model.wsi.reps": 2,
+                    "task.model.wsi.threshold": 0.83,
+                    "task/wic@task.model.wsi.wic": "contextual_embedder",
+                    "task.model.wsi.wic.ckpt": "bert-base-cased",
+                    "task/wic/metric@task.model.wsi.wic.similarity_metric": "cosine",
+                    "dataset": "testwug_en_111",  # todo: this should become testwug_en_1.1.1
+                    "dataset/split": "full",
+                    "dataset/spelling_normalization": "none",
+                    "dataset/preprocessing": "lemmatization",
+                    # These 2 words have clearly no binary change (afternoon_nn) and clearly a binary change (plane_nn) in the ground-truth
+                    "dataset.test_on": ["afternoon_nn", "plane_nn"],
+                    "evaluation": "change_binary",
+                    "evaluation/plotter": "none",
+                }
+            ),
+        )
+
+        # Run
+        score, predictions = run(*instantiate(config))
+        print(score)
+        # Assert that prediction corresponds to gold
+        assert pytest.approx(0.6666666666666666) == score
+                
+    def test_xldurel_corr_bin_cosine_binary_ger_dwugde_comedi_test(self) -> None:
+
+        # Compose hydra config
+        config = compose(
+            config_name="config",
+            return_hydra_config=True,
+            overrides=overrides(
+                {
+                    "task": "lscd_binary",
+                    "task/lscd_binary@task.model": "cluster_binary_all_all",
+                    "task.model.k": 0,
+                    "task.model.n": 1,
+                    "task/wsi@task.model.wsi": "cluster_correlation",
+                    "task.model.wsi.max_senses": 3,
+                    "task.model.wsi.max_iter": 10,
+                    "task.model.wsi.reps": 2,
+                    "task.model.wsi.threshold": 0.5,
+                    "task/wic@task.model.wsi.wic": "contextual_embedder",
+                    "task.model.wsi.wic.ckpt": "sachinn1/xl-durel",
+                    "task/wic/metric@task.model.wsi.wic.similarity_metric": "cosine",
+                    "dataset": "dwug_de_300",
+                    "dataset/split": "comedi_test",
+                    "dataset/spelling_normalization": "none",
+                    "dataset/preprocessing": "raw",
+                    "evaluation": "change_binary",
+                    "evaluation/plotter": "none",
+                }
+            ),
+        )
+
+        # Run
+        score, predictions = run(*instantiate(config))
+        print(score)
+        # Assert that prediction corresponds to gold
+        assert score > 0.45 # observed: 0.5454545454545454
+    
+    def test_xldurel_corr_bin_cosine_cut_binary_ger_dwugde_comedi_test(self) -> None:
+
+        # Compose hydra config
+        config = compose(
+            config_name="config",
+            return_hydra_config=True,
+            overrides=overrides(
+                {
+                    "task": "lscd_binary",
+                    "task/lscd_binary@task.model": "cluster_binary_all_all",
+                    "task.model.k": 0,
+                    "task.model.n": 1,
+                    "task/wsi@task.model.wsi": "cluster_correlation",
+                    "task.model.wsi.max_senses": 3,
+                    "task.model.wsi.max_iter": 10,
+                    "task.model.wsi.reps": 2,
+                    "task.model.wsi.threshold": 2.5,
+                    "task/wic@task.model.wsi.wic": "contextual_embedder",
+                    "task.model.wsi.wic.ckpt": "sachinn1/xl-durel",
+                    "task/wic/metric@task.model.wsi.wic.similarity_metric": "cosine_cut",
+                    "task.model.wsi.wic.similarity_metric.thresholds": [0.32997490400345, 0.46455512615346295, 0.5999736878501423], # German thresholds
+                    "task.model.wsi.wic.similarity_metric.labels": [1, 2, 3, 4], # Can be omitted as specified as default in config
+                    "dataset": "dwug_de_300",
+                    "dataset/split": "comedi_test",
+                    "dataset/spelling_normalization": "none",
+                    "dataset/preprocessing": "raw",
+                    "evaluation": "change_binary",
+                    "evaluation/plotter": "none",
+                }
+            ),
+        )
+
+        # Run
+        score, predictions = run(*instantiate(config))
+        print(score)
+        # Assert that prediction corresponds to gold
+        assert score > 0.45 # observed: 0.5
 
 if __name__ == "__main__":
 

@@ -26,11 +26,10 @@ def l2(v: torch.Tensor) -> torch.Tensor:
 def cosine_similarity(a: np.ndarray, b: np.ndarray) -> float:
     return 1 - scipy.spatial.distance.cosine(a, b)
 
-def cosine_similarity_cut(a: np.ndarray, b: np.ndarray, thresholds: np.ndarray, labels: np.ndarray) -> float:
-    similarities = [1 - scipy.spatial.distance.cosine(a, b)]
-    bins = [-np.inf] + thresholds + [np.inf]
-    binned_similarities = pd.cut(similarities, bins=bins, labels=labels)
-    return binned_similarities
+def cosine_similarity_cut(a, b, thresholds, labels) -> float:
+    similarity = 1 - scipy.spatial.distance.cosine(a, b)
+    bins = [-np.inf] + list(thresholds) + [np.inf]
+    return float(pd.cut([similarity], bins=bins, labels=labels)[0]) # check this if we switch to processing more than one use pair at a time
 
 def cosine_similarity_cut_scaled(a: np.ndarray, b: np.ndarray, thresholds: np.ndarray, labels: np.ndarray) -> float:
     assert len(labels) == 4
@@ -54,7 +53,7 @@ def cosine_similarity_cut_scaled(a: np.ndarray, b: np.ndarray, thresholds: np.nd
         s = scaler.transform(np.array([s]).reshape(-1, 1)).flatten()[0]
         s += base
         similarities_binned_scaled.append(s)
-    return similarities_binned_scaled
+    return float(similarities_binned_scaled[0]) # check this if we switch to processing more than one use pair at a time
     
 def euclidean_similarity(a: np.ndarray, b: np.ndarray) -> float:
     return -scipy.spatial.distance.euclidean(a, b)

@@ -2,10 +2,11 @@ from typing import Any, Iterable
 from itertools import combinations
 
 import networkx as nx
+from pydantic import Field
 
 from src.utils import utils
 from correlation_clustering.correlation import cluster_correlation_search
-from src.lemma import Lemma
+from src.lemma import Lemma, UsePairOptions
 from src.use import UseID, Use
 from src.wsi.model import WSIModel
 
@@ -15,6 +16,7 @@ class ClusterCorrelation(WSIModel):
     max_iter: int
     reps: int
     threshold: float
+    use_pair_options: UsePairOptions = Field(alias="use_pairs")
 
     def predict(self, uses: list[Use], use_pairs: Iterable[tuple[Use, Use]]) -> list[int]:
         # similarity_matrix() orders rows by sorted(uses); keep that order explicit
