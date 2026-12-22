@@ -9,3 +9,13 @@ threshold: 0.5
 use_pairs:
   group: ALL
   sample: all
+
+prediction_cache:
+  _target_: src.wsi.model.WSIPredictionCache
+  is_active: false
+  path_prefix: correlation
+  metadata:
+    dataset:
+      name: ${dataset.name}
+      preprocessing: ${dataset.preprocessing.name}
+      spelling_normalization: ${dataset.spelling_normalization}

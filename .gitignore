@@ -18,6 +18,7 @@ conda/
 .devcontainer/
 .use_pairs/
 .wic/
+.wsi/
 
 envs/
 .env/

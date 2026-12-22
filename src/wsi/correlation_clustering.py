@@ -18,7 +18,9 @@ class ClusterCorrelation(WSIModel):
     threshold: float
     use_pair_options: UsePairOptions = Field(alias="use_pairs")
 
-    def predict(self, uses: list[Use], use_pairs: Iterable[tuple[Use, Use]]) -> list[int]:
+    def predict(self, uses: list[Use], use_pairs: Iterable[tuple[Use, Use]] | None = None) -> list[int]:
+        if use_pairs is None:
+            use_pairs = list(combinations(uses, r=2))
         # similarity_matrix() orders rows by sorted(uses); keep that order explicit
         sorted_uses = sorted(uses)
         

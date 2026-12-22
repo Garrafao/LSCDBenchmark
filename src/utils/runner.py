@@ -137,7 +137,7 @@ def run(
                     group=model.use_pair_options.group, 
                     sample=model.use_pair_options.sample # sampling here will override sampling and predict_all, more of efficiency problem
                 )
-                clusters = dict(zip([use.identifier for use in uses], model.predict(uses, use_pairs)))
+                clusters = dict(zip([use.identifier for use in uses], model.predict_all(uses, use_pairs)))
                 #print(clusters)
                 predictions.update(clusters)
 

@@ -90,10 +90,18 @@ class PredictionCache(BaseModel):
         return non_cached
 
     def _filter_new_use_pairs(self, use_pairs: list[tuple[Use, Use]], non_cached: pd.DataFrame) -> list[tuple[Use, Use]]:
-        new_left = list(non_cached["use_0"])
-        new_right = list(non_cached["use_1"])
-        new_use_pairs = [(use_0, use_1) for use_0, use_1 in use_pairs if use_0.identifier in new_left and use_1.identifier in new_right]
-        return new_use_pairs        
+        # match whole pairs, not single identifiers: (u0, u3) is new even if u0 and u3
+        # each occur in other cached pairs.
+        # Return them in the row order of non_cached, since new predictions are
+        # assigned to those rows by position in _update_cache and _combine_predictions.
+        id_pair_to_use_pair = {
+            (use_0.identifier, use_1.identifier): (use_0, use_1) for use_0, use_1 in use_pairs
+        }
+        new_use_pairs = [
+            id_pair_to_use_pair[(id_0, id_1)]
+            for id_0, id_1 in zip(non_cached["use_0"], non_cached["use_1"])
+        ]
+        return new_use_pairs
 
     def _combine_predictions(self, non_cached: pd.DataFrame, new_predictions: list[float], merged_df: pd.DataFrame) -> dict:
         new_use_pair_ids = list(zip(list(non_cached["use_0"]), list(non_cached["use_1"])))
@@ -142,6 +150,11 @@ class WICModel(BaseModel, ABC):
         new_use_pairs = self.prediction_cache._filter_new_use_pairs(use_pairs, non_cached)
 
         new_predictions = self.predict(use_pairs=new_use_pairs)
+        if len(new_predictions) != len(new_use_pairs):
+            raise ValueError(
+                f"Number of predictions ({len(new_predictions)}) does not match "
+                f"the number of new use pairs ({len(new_use_pairs)})."
+            )
         if self.scaler is not None:
             new_predictions = self._scale_predictions(new_predictions)
         
@@ -152,7 +165,11 @@ class WICModel(BaseModel, ABC):
             self.prediction_cache._update_cache(non_cached, new_predictions)
             self.prediction_cache._save_cache()
        
-        return list(full_predictions.values())
+        # return predictions in the order of use_pairs, cached and new ones mixed
+        return [
+            full_predictions[(use_0.identifier, use_1.identifier)]
+            for use_0, use_1 in use_pairs
+        ]
 
     def _prepare_use_identifiers(self, use_pairs: list[tuple[Use, Use]]) -> tuple[list[str], list[str]]:
         left = [use_0.identifier for use_0, _ in use_pairs]

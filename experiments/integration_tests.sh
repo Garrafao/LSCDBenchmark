@@ -63,6 +63,11 @@
 #python -m unittest tests.integration.test_cache.TestCache.test_bert_pred_wic_eng_simple_plane_afternoon_lemma
 #python -m unittest tests.integration.test_cache.TestCache.test_bert_pred_wic_eng_simple_plane_afternoon_similarity
 #python -m unittest tests.integration.test_cache.TestCache.test_bert_pred_wic_eng_simple_plane_afternoon_model
+# WSI prediction cache
+#python -m unittest tests.integration.test_wsi_cache.TestWSICache.test_corr_wsi_cache_reuses_clustering_eng_simple_arm
+#python -m unittest tests.integration.test_wsi_cache.TestWSICache.test_corr_wsi_cache_miss_on_changed_parameter_eng_simple_arm
+#python -m unittest tests.integration.test_wsi_cache.TestWSICache.test_corr_wsi_cache_inactive_eng_simple_arm
+#python -m unittest tests.integration.test_wsi_cache.TestWSICache.test_corr_jsd_cache_reuses_clustering_eng_simple_plane_afternoon
 # deep mistake with prediction cache
 #python -m unittest tests.integration.test_cache.TestCache.test_dm_pred_apd_change_graded_eng_simple_arm
 #python -m unittest tests.integration.test_cache.TestCache.test_dm_pred_apd_change_graded_ger

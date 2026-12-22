@@ -3,3 +3,13 @@ defaults:
 
 _target_: src.wsi.ClusterSpectral
 n_clusters: 2
+
+prediction_cache:
+  _target_: src.wsi.model.WSIPredictionCache
+  is_active: false
+  path_prefix: spectral
+  metadata:
+    dataset:
+      name: ${dataset.name}
+      preprocessing: ${dataset.preprocessing.name}
+      spelling_normalization: ${dataset.spelling_normalization}

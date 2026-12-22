@@ -27,7 +27,7 @@ class ClusterJSD(GradedLSCDModel):
         logger.info(f"[ClusterJSD] Got {len(use_pairs)} use pairs")
 
         logger.info("[ClusterJSD] Clustering...")
-        clusters = dict(zip([use.identifier for use in uses], self.wsi.predict(uses, use_pairs)))
+        clusters = dict(zip([use.identifier for use in uses], self.wsi.predict_all(uses, use_pairs)))
         logger.info("[ClusterJSD] Making sense frequency distributions...")
         c1, c2 = self.wsi.make_freq_dists(
             clusters, lemma.useid_to_grouping(), lemma.groupings
