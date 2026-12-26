@@ -537,7 +537,7 @@ class Dataset(BaseModel):
         return self._lemmas
     
     def _patch_identifiers(self):
-        """Add lemma name to identifiers in uses.csv and judgments.csv after download."""
+        """Add lemma name to identifiers in uses.csv, judgments.csv and the cluster files after download."""
         data_path = self.absolute_path / "data"
         for lemma_dir in data_path.iterdir():
             if not lemma_dir.is_dir():
@@ -559,6 +559,14 @@ class Dataset(BaseModel):
                 judgments_df["identifier2"] = f"{lemma}::" + judgments_df["identifier2"].astype(str)
                 judgments_df["lemma"] = lemma
                 judgments_df.to_csv(judgments_path, sep="\t", index=False)
+
+            # the cluster files (clusters/<variant>/<lemma>.csv) refer to uses by identifier too
+            clusters_dir = self.absolute_path / "clusters"
+            if clusters_dir.is_dir():
+                for clusters_path in clusters_dir.glob(f"*/{lemma}.csv"):
+                    clusters_df = pd.read_csv(clusters_path, delimiter="\t")
+                    clusters_df["identifier"] = f"{lemma}::" + clusters_df["identifier"].astype(str)
+                    clusters_df.to_csv(clusters_path, sep="\t", index=False)
 
         print(f"Patched identifiers for dataset: {self.name}")
 
