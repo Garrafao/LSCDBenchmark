@@ -41,7 +41,7 @@
 cd "$(dirname "$0")/.." || exit 1
 source experiments/comedi_common.sh
 
-OUT_DIR=${OUT_DIR:-output/comedi_cluster_jsd}
+OUT_DIR=${OUT_DIR:-outputs/comedi_cluster_jsd}
 N_THRESHOLDS=${N_THRESHOLDS:-10}
 MAX_SENSES=${MAX_SENSES:-10}
 MAX_ITER=${MAX_ITER:-40}
