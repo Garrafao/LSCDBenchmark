@@ -29,6 +29,9 @@
 ##   GPU=4              GPU to use (default 0)
 ##   OUT_DIR=...        output folder (default output/comedi_cluster_jsd)
 ##   N_THRESHOLDS=10    number of dev thresholds per language and model
+##   MAX_SENSES=10      correlation clustering: maximum number of clusters (s)
+##   MAX_ITER=40        correlation clustering: iterations per annealing run
+##   REPS=3             correlation clustering: restarts from the best solution
 ##   CUT_THRESHOLD=2.5  clustering threshold for cosine_cut
 ##   DATA_DIR=wug       dataset folder, as for main.py (used for per-lemma ARI)
 ##   DRY_RUN=1          only print the commands
@@ -39,6 +42,9 @@ source experiments/comedi_common.sh
 
 OUT_DIR=${OUT_DIR:-output/comedi_cluster_jsd}
 N_THRESHOLDS=${N_THRESHOLDS:-10}
+MAX_SENSES=${MAX_SENSES:-10}
+MAX_ITER=${MAX_ITER:-40}
+REPS=${REPS:-3}
 CUT_THRESHOLD=${CUT_THRESHOLD:-2.5}
 SELECTED="$OUT_DIR/selected_thresholds.tsv"
 mkdir -p "$OUT_DIR"
@@ -49,13 +55,16 @@ mkdir -p "$OUT_DIR"
 # dataset and the exact set of uses.
 CACHE_OVERRIDES="prediction_cache.is_active=true prediction_cache.path_prefix=comedi_cluster_jsd"
 
+# Correlation clustering settings, for the dev (task.model.*) and test (task.model.wsi.*) runs
+CLUSTER_OVERRIDES="max_senses=$MAX_SENSES max_iter=$MAX_ITER reps=$REPS"
+
 # ------------------ 1. DEV SWEEP: WSI (ARI), cosine ------------------
 for model in "${MODELS[@]}"; do
   for lang in "${LANGUAGES[@]}"; do
     thresholds=$(dev_thresholds "$lang" "$model" "$N_THRESHOLDS") || exit 1
     for dataset in ${DATASETS[$lang]}; do
       for threshold in $thresholds; do
-        cache=(); for o in $CACHE_OVERRIDES; do cache+=("task.model.$o"); done
+        cache=(); for o in $CACHE_OVERRIDES $CLUSTER_OVERRIDES; do cache+=("task.model.$o"); done
         run_job "$OUT_DIR/runs/comedi_dev/$model/cosine/$threshold/$lang/$dataset/wsi" \
           dataset=$dataset \
           dataset/spelling_normalization=none \
@@ -109,7 +118,7 @@ for model in "${MODELS[@]}"; do
           threshold=$CUT_THRESHOLD
           metric_overrides=("task.model.wsi.wic.similarity_metric.thresholds=$cut_thresholds")
         fi
-        cache=(); for o in $CACHE_OVERRIDES; do cache+=("task.model.wsi.$o"); done
+        cache=(); for o in $CACHE_OVERRIDES $CLUSTER_OVERRIDES; do cache+=("task.model.wsi.$o"); done
 
         # runs/<split>/<model>/<metric>/<clustering threshold>/<language>/<dataset>/<evaluation>
         run_job "$OUT_DIR/runs/comedi_test/$model/$metric/$threshold/$lang/$dataset/$EVALUATION" \
