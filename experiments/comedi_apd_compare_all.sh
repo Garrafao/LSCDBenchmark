@@ -12,6 +12,7 @@
 ##   GPU=4        GPU to use (default 0)
 ##   OUT_DIR=...  output folder (default output/comedi_apd_compare_all)
 ##   DRY_RUN=1    only print the commands
+##   STOP_ON_ERROR=1  stop at the first failed run (default: go on, list it in failed.txt)
 ##
 ## Results: one folder per run under $OUT_DIR/runs/, the summary in
 ## $OUT_DIR/summary.md and $OUT_DIR/summary.tsv. Finished runs are skipped

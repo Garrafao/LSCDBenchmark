@@ -160,14 +160,16 @@ class Dataset(BaseModel):
         else:
             self.data_dir.mkdir(parents=True, exist_ok=True)
             zipped = self.absolute_path.with_suffix(".zip")
-            r = requests.get(self.url, stream=True)
+            r = requests.get(self.url, stream=True, timeout=60)
+            r.raise_for_status()  # e.g. 429 Too Many Requests: fail here, not on a missing header
+            size = r.headers.get("Content-Length")  # not sent for chunked responses
             with open(file=zipped, mode="wb") as f:
                 pbar = tqdm(
                     desc=f"Downloading dataset '{self.name}'",
                     unit="B",
                     unit_scale=True,
                     unit_divisor=1024,
-                    total=int(r.headers["Content-Length"]),
+                    total=int(size) if size else None,
                     leave=False,
                 )
                 pbar.clear()  # clear 0% info

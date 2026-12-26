@@ -73,7 +73,8 @@ export CUDA_VISIBLE_DEVICES=${GPU:-0}
 # run_job RUN_DIR OVERRIDE...
 # Runs main.py with the overrides, writing Hydra's output to RUN_DIR.
 # Skips the run if RUN_DIR already has a result.json, so a stopped script can be
-# restarted. Failed runs are listed in $OUT_DIR/failed.txt and do not stop the script.
+# restarted. Failed runs are listed in $OUT_DIR/failed.txt and do not stop the
+# script, unless STOP_ON_ERROR is set: then the script stops at the first failed run.
 run_job () {
   local run_dir=$1
   shift
@@ -89,5 +90,9 @@ run_job () {
   if ! python main.py "$@" "hydra.run.dir=$run_dir"; then
     echo "$run_dir" >> "$OUT_DIR/failed.txt"
     echo "[fail] $run_dir"
+    if [ -n "$STOP_ON_ERROR" ]; then
+      echo "Stopping at the first failed run (STOP_ON_ERROR is set)." >&2
+      exit 1
+    fi
   fi
 }

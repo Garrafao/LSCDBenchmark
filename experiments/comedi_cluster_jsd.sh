@@ -35,6 +35,7 @@
 ##   CUT_THRESHOLD=2.5  clustering threshold for cosine_cut
 ##   DATA_DIR=wug       dataset folder, as for main.py (used for per-lemma ARI)
 ##   DRY_RUN=1          only print the commands
+##   STOP_ON_ERROR=1    stop at the first failed run (default: go on, list it in failed.txt)
 ## Finished runs are skipped when the script is started again.
 
 cd "$(dirname "$0")/.." || exit 1
