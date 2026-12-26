@@ -8,7 +8,8 @@ which store every run in
 with Hydra's result.json and predictions.csv in it.
 
 Commands:
-    summarize          write <out-dir>/summary.md and <out-dir>/summary.tsv
+    summarize          write <out-dir>/summary.md, <out-dir>/summary.tsv and
+                       <out-dir>/summary_pooled.tsv (Spearman over all lemmas pooled)
     select-thresholds  pick the clustering threshold per language and model from the
                        comedi_dev WSI runs (mean per-lemma ARI) and write it as a TSV;
                        also writes <out-dir>/dev_sweep.tsv (mean per threshold) and
@@ -265,6 +266,68 @@ def results_table(runs: list[Run]) -> list[str]:
     return lines
 
 
+def read_predictions(run: Run) -> list[tuple[float, float]]:
+    """(prediction, label) of every lemma in a test run, from its predictions.csv."""
+    pairs = []
+    path = run.path / "predictions.csv"
+    if run.status != "ok" or not path.exists():
+        return pairs
+    with path.open(encoding="utf8") as f:
+        for row in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
+            try:
+                prediction, label = float(row["prediction"]), float(row["label"])
+            except (KeyError, ValueError):
+                continue
+            if not (math.isnan(prediction) or math.isnan(label)):
+                pairs.append((prediction, label))
+    return pairs
+
+
+def pooled_results(runs: list[Run]) -> list[dict]:
+    """Spearman over the concatenated lemmas of all datasets and languages,
+    one result per model and metric."""
+    from scipy.stats import spearmanr
+
+    all_datasets = {(r.language, r.dataset) for r in runs}
+    results = []
+    for model in ordered({r.model for r in runs}, MODEL_ORDER):
+        for metric in ordered({r.metric for r in runs if r.model == model}, METRIC_ORDER):
+            pairs, datasets = [], set()
+            for run in runs:
+                if (run.model, run.metric) != (model, metric):
+                    continue
+                run_pairs = read_predictions(run)
+                if run_pairs:
+                    pairs += run_pairs
+                    datasets.add((run.language, run.dataset))
+            rho, p = (float("nan"), float("nan"))
+            if len(pairs) >= 3:
+                rho, p = spearmanr([x for x, _ in pairs], [y for _, y in pairs])
+            results.append({
+                "model": model, "metric": metric, "spearman": float(rho), "p_value": float(p),
+                "n_lemmas": len(pairs), "n_datasets": len(datasets),
+                "n_languages": len({lang for lang, _ in datasets}),
+                "missing_datasets": sorted(d for _, d in all_datasets - datasets),
+            })
+    return results
+
+
+def pooled_table(results: list[dict]) -> list[str]:
+    header = [""] + [f"{MODEL_NAMES.get(r['model'], r['model'])} {r['metric']}" for r in results]
+    lines = ["| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
+    valid = [r["spearman"] for r in results if not math.isnan(r["spearman"])]
+    best = max(valid) if len(valid) > 1 else None
+    lines.append("| **Spearman** | " + " | ".join(
+        f"**{fmt(r['spearman'])}**" if best is not None and r["spearman"] == best else fmt(r["spearman"])
+        for r in results) + " |")
+    lines.append("| p-value | " + " | ".join(
+        "nan" if math.isnan(r["p_value"]) else f"{r['p_value']:.2g}" for r in results) + " |")
+    lines.append("| Lemmas | " + " | ".join(str(r["n_lemmas"]) for r in results) + " |")
+    lines.append("| Datasets | " + " | ".join(str(r["n_datasets"]) for r in results) + " |")
+    lines.append("| Languages | " + " | ".join(str(r["n_languages"]) for r in results) + " |")
+    return lines
+
+
 def language_table(runs: list[Run]) -> list[str]:
     """Mean per language over its datasets."""
     columns = [(m, s) for m in ordered({r.model for r in runs}, MODEL_ORDER)
@@ -330,6 +393,26 @@ def summarize(out_dir: Path, title: str, selected_thresholds: Path | None) -> No
     md += ["", "### Per language (mean over datasets)", ""]
     md += language_table(test_runs)
     md.append("")
+
+    pooled = pooled_results(test_runs)
+    if pooled:
+        md += ["### All lemmas pooled (all datasets and languages)", "",
+               "The lemma predictions of all test runs of a model and similarity, concatenated "
+               "over all datasets and languages, with one Spearman correlation over them. Unlike "
+               "the means above, every lemma counts once and large datasets count more. Datasets "
+               "differ in how their gold change scores and the predictions are distributed, and "
+               "pooling mixes these scales, so read it next to the per-dataset scores.", ""]
+        md += pooled_table(pooled)
+        incomplete = [r for r in pooled if r["missing_datasets"]]
+        for r in incomplete:
+            md.append(f"\n{MODEL_NAMES.get(r['model'], r['model'])} {r['metric']}: without "
+                      f"{', '.join(r['missing_datasets'])} (no result).")
+        md.append("")
+        write_tsv(out_dir / "summary_pooled.tsv",
+                  ["model", "metric", "spearman", "p_value", "n_lemmas", "n_datasets", "n_languages",
+                   "missing_datasets"],
+                  [[r["model"], r["metric"], r["spearman"], r["p_value"], r["n_lemmas"], r["n_datasets"],
+                    r["n_languages"], ",".join(r["missing_datasets"])] for r in pooled])
 
     dev_sweep = out_dir / "dev_sweep.tsv"
     if dev_sweep.exists():
