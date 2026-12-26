@@ -21,7 +21,7 @@
 cd "$(dirname "$0")/.." || exit 1
 source experiments/comedi_common.sh
 
-OUT_DIR=${OUT_DIR:-output/comedi_apd_compare_all}
+OUT_DIR=${OUT_DIR:-outputs/comedi_apd_compare_all}
 SPLIT=comedi_test
 mkdir -p "$OUT_DIR"
 [ -z "$DRY_RUN" ] && rm -f "$OUT_DIR/failed.txt"  # failures of this run only
