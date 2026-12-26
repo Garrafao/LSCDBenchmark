@@ -19,6 +19,7 @@ conda/
 .use_pairs/
 .wic/
 .wsi/
+output/*/runs/
 
 envs/
 .env/

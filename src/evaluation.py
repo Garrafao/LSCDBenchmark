@@ -38,7 +38,9 @@ class Evaluation(BaseModel, ABC):
     metric: Callable[[list[float | int], list[float | int]], Any]
     plotter: Plotter | None = Field(...)
 
-    def __call__(self, predictions: dict[K, V], labels: dict[K, V]) -> int | float:
+    def __call__(self, predictions: dict[K, V], labels: dict[K, V], groups: dict[K, str] | None = None) -> int | float:
+        """With groups (instance -> group, e.g. use -> lemma), the metric is computed
+        per group and averaged, instead of over all instances together."""
         if self.plotter is not None:
             self.plotter(predictions=predictions, labels=labels)
 
@@ -55,8 +57,20 @@ class Evaluation(BaseModel, ABC):
 
         mask = ~np.isnan(y_true) # mask and remove nan in the ground truth, needed for WSI evaluation for noise cluster
         y_true, y_pred = y_true[mask], y_pred[mask]
-        
-        result = {"score": self.metric(y_true, y_pred), "metric": self.metric.func.__name__}
+
+        if groups is None:
+            result = {"score": self.metric(y_true, y_pred), "metric": self.metric.func.__name__}
+        else:
+            instance_groups = np.array([groups[i] for i in results.instance[mask]])
+            per_group = {
+                str(g): float(self.metric(y_true[instance_groups == g], y_pred[instance_groups == g]))
+                for g in np.unique(instance_groups)
+            }
+            result = {
+                "score": float(np.mean(list(per_group.values()))),
+                "metric": f"mean per-group {self.metric.func.__name__}",
+                "per_group": per_group,
+            }
 
         with open(file="result.json", mode="w", encoding="utf8") as f:
             f.write(json.dumps(result, indent=4))

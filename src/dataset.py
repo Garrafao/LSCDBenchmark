@@ -330,6 +330,10 @@ class Dataset(BaseModel):
         clusters = self.clusters_df.replace(-1, np.nan)
         return dict(zip(clusters.identifier, clusters.cluster))
 
+    @property
+    def use_to_lemma(self) -> dict[str, str]:
+        return dict(zip(self.clusters_df.identifier, self.clusters_df.lemma))
+
     def use_pairs(self, group: Group, sample: Sample) -> list[tuple[Use, Use]]:
 
         use_pairs = [
@@ -417,6 +421,7 @@ class Dataset(BaseModel):
                     path, delimiter="\t", encoding="utf8", quoting=csv.QUOTE_NONE
                 )
                 clusters = self.clusters_schema.validate(clusters)
+                clusters["lemma"] = lemma.name
                 tables.append(clusters)
             self._clusters = pd.concat(tables)
         return self._clusters

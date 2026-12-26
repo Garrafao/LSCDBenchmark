@@ -157,7 +157,8 @@ def run(
             print(evaluation)
             labels = dataset.get_labels(evaluation_task=evaluation.task)
             #print(labels)
-            score = evaluation(labels=labels, predictions=predictions)
+            groups = dataset.use_to_lemma if evaluation.task == "wsi" else None # WSI: ARI per lemma, averaged
+            score = evaluation(labels=labels, predictions=predictions, groups=groups)
 
         if score is None:
              score = np.nan
