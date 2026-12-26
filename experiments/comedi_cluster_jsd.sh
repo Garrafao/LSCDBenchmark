@@ -35,11 +35,17 @@
 ##   CUT_THRESHOLD=2.5  clustering threshold for cosine_cut
 ##   DATA_DIR=wug       dataset folder, as for main.py (used for per-lemma ARI)
 ##   DRY_RUN=1          only print the commands
-##   STOP_ON_ERROR=1    stop at the first failed run (default: go on, list it in failed.txt)
+##   STOP_ON_ERROR=1    stop at the first failed run (default here; STOP_ON_ERROR= to go on
+##                      and only list failed runs in failed.txt)
 ## Finished runs are skipped when the script is started again.
 
 cd "$(dirname "$0")/.." || exit 1
 source experiments/comedi_common.sh
+
+# Stop at the first error by default: a failed dev run would leave its threshold out of
+# the selection, and a failed test run would leave a gap in the results.
+# Set STOP_ON_ERROR to an empty value to go on after failed runs instead.
+export STOP_ON_ERROR=${STOP_ON_ERROR-1}
 
 OUT_DIR=${OUT_DIR:-outputs/comedi_cluster_jsd}
 N_THRESHOLDS=${N_THRESHOLDS:-10}
@@ -107,6 +113,10 @@ for model in "${MODELS[@]}"; do
     cos_threshold=$(selected_threshold "$lang" "$model")
     [ -z "$cos_threshold" ] && \
       echo "No selected threshold for $lang / $model (all dev runs failed?), skipping its cosine runs" >&2
+    if [ -z "$cos_threshold" ] && [ -z "$DRY_RUN" ] && [ -n "$STOP_ON_ERROR" ]; then
+      echo "Stopping (STOP_ON_ERROR is set)." >&2
+      exit 1
+    fi
     cut_thresholds=$(get_thresholds "$lang" "$model") || exit 1
 
     for dataset in ${DATASETS[$lang]}; do
