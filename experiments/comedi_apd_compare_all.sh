@@ -10,7 +10,7 @@
 ##   bash experiments/comedi_apd_compare_all.sh
 ## Options (environment variables):
 ##   GPU=4        GPU to use (default 0)
-##   OUT_DIR=...  output folder (default output/comedi_apd_compare_all)
+##   OUT_DIR=...  output folder (default outputs/comedi_apd_compare_all)
 ##   DRY_RUN=1    only print the commands
 ##   STOP_ON_ERROR=1  stop at the first failed run (default: go on, list it in failed.txt)
 ##

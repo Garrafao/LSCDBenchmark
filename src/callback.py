@@ -150,9 +150,13 @@ class ResultCollector(Callback):
         :type config: DictConfig
         """        
         for date in self.OUTPUTS_PATH.iterdir():
+            if not date.is_dir():
+                continue
             for path in date.iterdir():
-                experiment = RunExperiment(path=path)
-                self.results.append(experiment.process())
+                try:
+                    self.results.append(RunExperiment(path=path).process())
+                except ValueError:
+                    continue  # not a Hydra <date>/<time> run folder, e.g. outputs/comedi_*
 
         self.write_results()
 

@@ -27,7 +27,7 @@
 ##   bash experiments/comedi_cluster_jsd.sh
 ## Options (environment variables):
 ##   GPU=4              GPU to use (default 0)
-##   OUT_DIR=...        output folder (default output/comedi_cluster_jsd)
+##   OUT_DIR=...        output folder (default outputs/comedi_cluster_jsd)
 ##   N_THRESHOLDS=10    number of dev thresholds per language and model
 ##   MAX_SENSES=10      correlation clustering: maximum number of clusters (s)
 ##   MAX_ITER=40        correlation clustering: iterations per annealing run

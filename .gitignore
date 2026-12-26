@@ -19,7 +19,6 @@ conda/
 .use_pairs/
 .wic/
 .wsi/
-output/*/runs/
 
 envs/
 .env/
@@ -29,7 +28,10 @@ venv/
 
 analysis/
 results/*
-outputs/
+# Hydra's run folders; the COMEDI experiment summaries stay trackable, their run folders not
+outputs/*
+!outputs/comedi_*/
+outputs/comedi_*/runs/
 src/wic/deepmistake_models
 src/wic/mcl-wic
 setup_env.sh
