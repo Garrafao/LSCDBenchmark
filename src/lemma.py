@@ -313,10 +313,20 @@ class Lemma(BaseModel):
     def _split_augmented_use_pairs(self, group: Group, augmented_use_pairs: DataFrame) -> tuple[list[UseID], list[UseID]]:
 
         group_0, group_1 = self.groupings[0], self.groupings[1]
-        
+        valid_groupings = [group_0, group_1]
+
         match group:
             case "ALL":
-                augmented_use_pairs_filtered = augmented_use_pairs
+                valid_mask = (
+                    augmented_use_pairs.grouping_x.isin(valid_groupings)
+                    & augmented_use_pairs.grouping_y.isin(valid_groupings)
+                )
+                if not valid_mask.all():
+                    logging.warning(
+                        f"Skipping {(~valid_mask).sum()} use pair(s) in lemma '{self.name}' "
+                        f"with identifiers missing from uses_df or outside groupings {valid_groupings}"
+                    )
+                augmented_use_pairs_filtered = augmented_use_pairs[valid_mask]
             case "COMPARE":
                 augmented_use_pairs_filtered = augmented_use_pairs[((augmented_use_pairs.grouping_x == group_0) & (augmented_use_pairs.grouping_y == group_1)) | ((augmented_use_pairs.grouping_x == group_1) & (augmented_use_pairs.grouping_y == group_0))]
             case "EARLIER":
